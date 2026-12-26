@@ -1,0 +1,7 @@
+{
+  "name": "wedluk-coming-soon",
+  "compatibility_date": "2026-12-26",
+  "assets": {
+    "directory": "./dist"
+  }
+}
