@@ -1,0 +1,64 @@
+(function () {
+  var form = document.getElementById("notifyForm");
+  var emailInput = document.getElementById("email");
+  var message = document.getElementById("formMessage");
+  var submitBtn = form ? form.querySelector("button[type='submit']") : null;
+
+  // FormSubmit delivers submissions to this inbox. On the very first
+  // submission it sends an activation email to contact@wedluk.com —
+  // click the link in it once to activate, then all emails arrive there.
+  var ENDPOINT = "https://formsubmit.co/contact@wedluk.com";
+
+  if (!form) return;
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    var email = emailInput.value.trim();
+    var valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    if (!valid) {
+      message.textContent = "Please enter a valid email address.";
+      emailInput.focus();
+      return;
+    }
+
+    message.textContent = "Sending...";
+    if (submitBtn) submitBtn.disabled = true;
+
+    var controller = new AbortController();
+    var timeout = setTimeout(function () {
+      controller.abort();
+    }, 15000);
+
+    fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        name: "WedLuk Notify Me",
+        email: email,
+        _subject: "New WedLuk launch notification signup",
+        _template: "table",
+        _captcha: "false",
+      }),
+      signal: controller.signal,
+    })
+      .then(function (res) {
+        clearTimeout(timeout);
+        if (!res.ok) throw new Error("Request failed");
+        message.textContent =
+          "You're on the list! We'll let you know when WedLuk launches.";
+        form.reset();
+      })
+      .catch(function (err) {
+        clearTimeout(timeout);
+        message.textContent =
+          err && err.name === "AbortError"
+            ? "Request timed out. Please try again or email us at contact@wedluk.com."
+            : "Something went wrong. Please email us at contact@wedluk.com.";
+      })
+      .finally(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
+  });
+})();
