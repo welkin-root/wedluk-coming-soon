@@ -6,7 +6,7 @@ Static "Coming Soon" landing page for WedLuk. No build step required — just st
 
 - `index.html` — landing page markup
 - `styles.css` — styling (Google Fonts: Playfair Display + Inter)
-- `script.js` — email notify form validation (currently logs to console; wire up to your mailing list / backend)
+- `script.js` — email notify form validation and signup delivery to `contact@wedluk.com` via FormSubmit. FormSubmit must be activated for the inbox before submissions can be delivered.
 
 ## Local preview
 

@@ -7,7 +7,7 @@
   // FormSubmit delivers submissions to this inbox. On the very first
   // submission it sends an activation email to contact@wedluk.com —
   // click the link in it once to activate, then all emails arrive there.
-  var ENDPOINT = "https://formsubmit.co/contact@wedluk.com";
+  var ENDPOINT = "https://formsubmit.co/ajax/contact@wedluk.com";
 
   if (!form) return;
 
