@@ -46,7 +46,7 @@
           <form
             class="notify-form"
             id="notifyForm"
-            action="https://formsubmit.co/contact@wedluk.com"
+            action="https://api.web3forms.com/submit"
             method="POST"
           >
             <input
@@ -57,17 +57,20 @@
               required
               aria-label="Email address"
             />
-            <input type="hidden" name="name" value="WedLuk Notify Me" />
             <input
               type="hidden"
-              name="_subject"
+              name="access_key"
+              value="3a69600a-ca19-44bc-8e6a-07f60ec76785"
+            />
+            <input
+              type="hidden"
+              name="subject"
               value="New WedLuk launch notification signup"
             />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="from_name" value="WedLuk Notify Me" />
             <input
               type="hidden"
-              name="_next"
+              name="redirect"
               value="https://wedluk.com/?notify=success#notify"
             />
             <button type="submit">Notify Me</button>

@@ -6,7 +6,8 @@ Static "Coming Soon" landing page for WedLuk. No build step required — just st
 
 - `index.html` — landing page markup
 - `styles.css` — styling (Google Fonts: Playfair Display + Inter)
-- `script.js` — email notify form validation and signup delivery to `contact@wedluk.com` via FormSubmit. FormSubmit must be activated for the inbox before submissions can be delivered.
+- `script.js` — email notify form validation and success messaging after submission.
+- The notify form posts to Web3Forms and returns to the page after a successful submission. It requires a Web3Forms access key configured in `index.html`.
 
 ## Local preview
 
