@@ -43,7 +43,12 @@
           <p class="ps-hero-subtitle">
             Be the first to know when WedLuk goes live.
           </p>
-          <form class="notify-form" id="notifyForm" novalidate>
+          <form
+            class="notify-form"
+            id="notifyForm"
+            action="https://formsubmit.co/contact@wedluk.com"
+            method="POST"
+          >
             <input
               type="email"
               id="email"
@@ -51,6 +56,19 @@
               placeholder="Enter your email address"
               required
               aria-label="Email address"
+            />
+            <input type="hidden" name="name" value="WedLuk Notify Me" />
+            <input
+              type="hidden"
+              name="_subject"
+              value="New WedLuk launch notification signup"
+            />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input
+              type="hidden"
+              name="_next"
+              value="https://wedluk.com/?notify=success#notify"
             />
             <button type="submit">Notify Me</button>
           </form>
