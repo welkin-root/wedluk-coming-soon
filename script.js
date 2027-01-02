@@ -31,21 +31,29 @@
       controller.abort();
     }, 15000);
 
+    var formData = new FormData(form);
+    formData.set("email", email);
+    formData.append("name", "WedLuk Notify Me");
+    formData.append("_subject", "New WedLuk launch notification signup");
+    formData.append("_template", "table");
+    formData.append("_captcha", "false");
+
     fetch(ENDPOINT, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        name: "WedLuk Notify Me",
-        email: email,
-        _subject: "New WedLuk launch notification signup",
-        _template: "table",
-        _captcha: "false",
-      }),
+      headers: { Accept: "application/json" },
+      body: formData,
       signal: controller.signal,
     })
       .then(function (res) {
         clearTimeout(timeout);
-        if (!res.ok) throw new Error("Request failed");
+        return res.json().then(function (data) {
+          if (!res.ok || (data.success !== true && data.success !== "true")) {
+            throw new Error(data.message || "Request failed");
+          }
+          return data;
+        });
+      })
+      .then(function () {
         message.textContent =
           "You're on the list! We'll let you know when WedLuk launches.";
         form.reset();
