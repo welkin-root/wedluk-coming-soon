@@ -60,10 +60,16 @@
       })
       .catch(function (err) {
         clearTimeout(timeout);
-        message.textContent =
-          err && err.name === "AbortError"
-            ? "Request timed out. Please try again or email us at contact@wedluk.com."
-            : "Something went wrong. Please email us at contact@wedluk.com.";
+        if (err && err.name === "AbortError") {
+          message.textContent =
+            "Request timed out. Please try again or email us at contact@wedluk.com.";
+        } else {
+          console.error("Notify form submission failed:", err);
+          message.textContent =
+            "Something went wrong" +
+            (err && err.message ? ": " + err.message : ".") +
+            " Please try again or email us at contact@wedluk.com.";
+        }
       })
       .finally(function () {
         if (submitBtn) submitBtn.disabled = false;
